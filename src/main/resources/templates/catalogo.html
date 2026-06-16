@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogo de Juegos</title>
+</head>
+<body>
+    <table>
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Género</th>
+                <th>Plataforma</th>
+                <th>Precio</th>
+                <th>Disponibilidad</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="juego:${juegos}">
+                <td th:text="${juego.titulo}">Juego genérico</td>
+                <td th:text="${juego.genero}">Genérico</td>
+                <td th:text="${juego.plataforma}">Genérico</td>
+                <td th:text="|$${juego.precio}|">Genérico</td>
+
+                <td>
+                    <span th:if="${juego.disponible}" style="color: green; font-weight: bold;">En stock</span>
+                    <span th:unless="${juego.disponible}" style="color: red; font-weight: bold;">Agotado</span>
+                 </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(juegos)}">
+                <td colspan="5" style="text-align: center; color: gray;">No hay juegos disponibles en este momento.</td>
+            </tr>
+        </tbody>
+    </table>
+    <div>
+        <a th:href="@{/}">Volver al inicio</a>
+    </div>
+</body>
+</html>

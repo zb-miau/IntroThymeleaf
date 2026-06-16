@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"  lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Introduccion - Thymeleaf</title>
+</head>
+<body>
+    <h1 th:text="${mensajeBienvenida}"> Titulo de Relleno</h1>
+    <p>Hola, <span th:text="${nombreUsuario}">Usuario Falso</span>. ¡Bienvenido a mi primera app web dinámica!</p>
+    <hr>
+<h3> Menú de Navegación</h3>
+<ul>
+    <li>
+        <a th:href="@{/saludo}">Ver saludo</a>
+    </li>
+    <li>
+        <a th:href="@{/catalogo}">Catalogo de juegos</a>
+    </li>
+</ul>
+</body>
+</html>
